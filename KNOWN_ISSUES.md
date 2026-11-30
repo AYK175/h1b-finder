@@ -348,10 +348,12 @@ text, text-matched remote filter) is still present.
 
 **[DONE] Seniority tier added — display/filter axis only, never touches scoring.**
 `job_posting.seniority_tier/seniority_method/seniority_confidence` (`src/h1b_finder/jobs/
-seniority.py`). Title-regex first (staff_plus > senior > entry > mid-by-absence), description
+seniority.py`). Title-regex first (staff_plus > senior > entry; no marker -> Haiku), description
 used only as a CONFLICT CHECK against an existing title marker — never as a freestanding source of
 truth. Ambiguous cases (no title marker, or title/description conflict) route through Haiku, same
-disk-cache pattern as soc_predict/soc_reclassify. All 11,224 postings classified (4,977 needed
+disk-cache pattern as soc_predict/soc_reclassify.
+CODE CHECK (2026-11-30): `regex_tier()` in seniority.py never returns "mid" — "mid-by-absence" in the
+original precedence note was inaccurate; a title with no marker returns `no_marker` and always goes to Haiku. All 11,224 postings classified (4,977 needed
 Haiku on the first pass).
 
 **[DONE, caught via spot-check] Description-tiebreak-alone was a real false-positive source —
